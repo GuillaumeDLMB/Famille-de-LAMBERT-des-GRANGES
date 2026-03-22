@@ -1,0 +1,887 @@
+/* ============================================================
+   style.css — Famille de Lambert des Granges
+   Lié au HTML via : <link rel="stylesheet" href="style.css">
+   (ce fichier doit être dans le MÊME dossier que index.html)
+   ============================================================ */
+
+/* ── VARIABLES DE COULEURS ── */
+:root {
+  --or: #b8922a;
+  --or-light: #d4ab4e;
+  --or-dark: #7a600f;
+  --fond: #faf6ee;
+  --fond-alt: #f2ebe0;
+  --fond-carte: #ffffff;
+  --parchemin: #ede4cf;
+  --encre: #1e1810;
+  --encre-douce: #3d3022;
+  --texte: #4a3d2c;
+  --texte-leger: #7a6a52;
+  --bordure: rgba(184,146,42,0.2);
+}
+
+/* ── RESET ── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--fond);
+  color: var(--encre);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+/* ── TEXTURE GRAIN SUBTILE ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.5;
+}
+
+/* ══════════════════════════════════════
+   HERO
+   ══════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #fdf8f0 0%, #f5ecda 50%, #ede3c8 100%);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 110%, rgba(184,146,42,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% -10%, rgba(184,146,42,0.06) 0%, transparent 55%);
+}
+
+/* Image de fond optionnelle pour le hero */
+/*
+.hero {
+  background-image:
+    linear-gradient(to bottom, rgba(253,248,240,0.85), rgba(237,227,200,0.92)),
+    url("images/chateau-sigalas.jpg");
+  background-size: cover;
+  background-position: center;
+}
+*/
+
+/* Cadre doré animé */
+.hero-frame {
+  position: absolute;
+  inset: 2rem;
+  border: 1px solid rgba(184,146,42,0.3);
+  pointer-events: none;
+  animation: frameGlow 5s ease-in-out infinite alternate;
+}
+.hero-frame::before, .hero-frame::after {
+  content: '';
+  position: absolute;
+  width: 40px; height: 40px;
+  border-color: var(--or);
+  border-style: solid;
+}
+.hero-frame::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.hero-frame::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+@keyframes frameGlow {
+  from { border-color: rgba(184,146,42,0.15); }
+  to   { border-color: rgba(184,146,42,0.45); }
+}
+
+.hero-content {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  padding: 4rem 2rem;
+  animation: heroReveal 1.6s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+@keyframes heroReveal {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Blason SVG flottant */
+.blason {
+  width: 120px;
+  margin: 0 auto 2.5rem;
+  filter: drop-shadow(0 8px 24px rgba(184,146,42,0.25));
+  animation: blasonFloat 6s ease-in-out infinite;
+}
+@keyframes blasonFloat {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+.blason-img {
+  width: 250px;
+  margin: 0 auto 2.5rem;
+  display: block;
+  filter: drop-shadow(0 8px 24px rgba(184,146,42,0.25));
+  animation: blasonFloat 6s ease-in-out infinite;
+}
+
+.hero-subtitle {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.6rem, 1.5vw, 0.72rem);
+  letter-spacing: 0.5em;
+  color: var(--or);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2.2rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--encre);
+  margin-bottom: 0.5rem;
+}
+
+.hero-title span {
+  display: block;
+  color: var(--or);
+  font-size: 0.6em;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+}
+
+.hero-devise {
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--texte-leger);
+  margin: 1.5rem 0 3rem;
+  letter-spacing: 0.03em;
+  line-height: 1.7;
+}
+
+.hero-dates {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.4em;
+  color: var(--or-dark);
+  text-transform: uppercase;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(184,146,42,0.6);
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  animation: scrollCue 2s ease-in-out infinite;
+}
+.scroll-cue::after {
+  content: '';
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(184,146,42,0.5), transparent);
+}
+@keyframes scrollCue { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+/* ══════════════════════════════════════
+   NAVIGATION
+   ══════════════════════════════════════ */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250,246,238,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--bordure);
+  padding: 1rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: var(--or);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--texte);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0; right: 0;
+  height: 1px;
+  background: var(--or);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+  transform-origin: left;
+}
+.nav-links a:hover { color: var(--or); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+/* ══════════════════════════════════════
+   SECTIONS (commun)
+   ══════════════════════════════════════ */
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+.section-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.6em;
+  text-transform: uppercase;
+  color: var(--or);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.section-label::before {
+  content: '';
+  flex: 1;
+  max-width: 50px;
+  height: 1px;
+  background: var(--or);
+  opacity: 0.4;
+}
+
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 600;
+  color: var(--encre);
+  margin-bottom: 2rem;
+  line-height: 1.2;
+}
+.section-title em {
+  font-style: italic;
+  color: var(--or);
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+}
+
+.lead {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.9;
+  color: var(--texte);
+  max-width: 72ch;
+  margin-bottom: 2rem;
+}
+
+/* Séparateur */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 4rem 0;
+  color: rgba(184,146,42,0.4);
+  font-size: 1.2rem;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(184,146,42,0.3), transparent);
+}
+
+/* ══════════════════════════════════════
+   ORIGINES — grille 2x2
+   ══════════════════════════════════════ */
+.origines-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--bordure);
+  margin-top: 3rem;
+}
+
+.origine-card {
+  padding: 2.5rem;
+  border-right: 1px solid var(--bordure);
+  border-bottom: 1px solid var(--bordure);
+  transition: background 0.4s;
+  position: relative;
+  overflow: hidden;
+  background: var(--fond-carte);
+}
+.origine-card:nth-child(even) { border-right: none; }
+.origine-card:nth-child(n+3)  { border-bottom: none; }
+.origine-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 0;
+  background: var(--or);
+  transition: height 0.4s;
+}
+.origine-card:hover { background: #fdf9f3; }
+.origine-card:hover::before { height: 100%; }
+
+.origine-num {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  color: var(--or);
+  opacity: 0.7;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.origine-card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  color: var(--encre);
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.origine-card p {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--texte);
+}
+
+/* ══════════════════════════════════════
+   GALERIE PHOTOS
+   ══════════════════════════════════════ */
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.galerie-item {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--bordure);
+  aspect-ratio: 4/3;
+  background: var(--parchemin);
+}
+
+.galerie-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: sepia(0.1) brightness(0.95);
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+.galerie-item:hover img {
+  transform: scale(1.06);
+  filter: sepia(0) brightness(1);
+}
+
+.galerie-item figcaption {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(30,24,16,0.75), transparent);
+  color: #fdf8f0;
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  padding: 1rem 0.75rem 0.75rem;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+.galerie-item:hover figcaption { transform: translateY(0); }
+
+/* ══════════════════════════════════════
+   TIMELINE — Généalogie
+   ══════════════════════════════════════ */
+#genealogie {
+  background: var(--fond-alt);
+}
+
+.timeline {
+  position: relative;
+  padding-left: 3rem;
+  margin-top: 3rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(184,146,42,0.35) 10%, rgba(184,146,42,0.35) 90%, transparent);
+}
+
+.tl-item {
+  position: relative;
+  margin-bottom: 3rem;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+.tl-item.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Point doré sur la ligne — sans rouge */
+.tl-dot {
+  position: absolute;
+  left: -2.65rem;
+  top: 0.4rem;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--or);
+  border: 2px solid var(--fond-alt);
+  box-shadow: 0 0 0 2px var(--or);
+}
+
+.tl-date {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--or);
+  margin-bottom: 0.4rem;
+}
+
+.tl-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  color: var(--encre);
+  margin-bottom: 0.5rem;
+}
+
+/* Badge sobre : filet doré gauche, pas de fond rouge */
+.tl-role {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: transparent;
+  border: none;
+  border-left: 2px solid var(--or);
+  color: var(--or-dark);
+  padding: 0.1rem 0.6rem;
+  margin-bottom: 0.75rem;
+  font-family: 'Cinzel', serif;
+}
+
+.tl-text {
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: var(--texte);
+  max-width: 65ch;
+}
+
+/* Portrait circulaire dans la timeline */
+.tl-portrait {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 2px solid rgba(184,146,42,0.4);
+  float: right;
+  margin: 0 0 1rem 1.5rem;
+  filter: sepia(0.15) brightness(0.95);
+  shape-outside: circle();
+}
+
+/* ══════════════════════════════════════
+   PERSONNAGES ILLUSTRES
+   ══════════════════════════════════════ */
+.illustres-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1px;
+  margin-top: 3rem;
+  background: var(--bordure);
+  border: 1px solid var(--bordure);
+}
+
+.illustre-card {
+  background: var(--fond-carte);
+  padding: 2.5rem;
+  position: relative;
+  transition: background 0.3s;
+  cursor: default;
+}
+.illustre-card:hover { background: #fdf9f3; }
+
+.illustre-icon {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  display: block;
+  filter: saturate(0.6);
+}
+
+.illustre-photo {
+  width: calc(100% + 5rem);
+  height: 200px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  margin-bottom: 1.5rem;
+  margin-top: -2.5rem;
+  margin-left: -2.5rem;
+  filter: sepia(0.15) brightness(0.95) contrast(1.05);
+  border-bottom: 1px solid var(--bordure);
+  transition: filter 0.4s;
+}
+.illustre-card:hover .illustre-photo { filter: sepia(0) brightness(1); }
+
+.illustre-card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  color: var(--encre);
+  margin-bottom: 0.25rem;
+}
+
+.illustre-years {
+  font-size: 0.75rem;
+  color: var(--or);
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.2em;
+  margin-bottom: 1rem;
+}
+
+.illustre-card p {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--texte);
+}
+
+.illustre-card .tag {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--or-dark);
+  opacity: 0.8;
+  font-family: 'Cinzel', serif;
+  border-top: 1px solid var(--bordure);
+  padding-top: 0.75rem;
+  width: 100%;
+}
+
+/* ══════════════════════════════════════
+   ARMOIRIES
+   ══════════════════════════════════════ */
+#armoiries {
+  text-align: center;
+  background: var(--parchemin);
+}
+
+.blason-grand {
+  width: 200px;
+  margin: 3rem auto;
+  display: block;
+  filter: drop-shadow(0 12px 40px rgba(184,146,42,0.2));
+}
+
+.blason-grand-img {
+  width: 200px;
+  margin: 3rem auto;
+  display: block;
+  filter: drop-shadow(0 12px 40px rgba(184,146,42,0.2));
+}
+
+.armoiries-desc {
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--texte);
+  max-width: 60ch;
+  margin: 0 auto 2rem;
+  line-height: 1.9;
+  border-left: 2px solid rgba(184,146,42,0.4);
+  padding-left: 1.5rem;
+  text-align: left;
+}
+
+/* ══════════════════════════════════════
+   ALLIANCES
+   ══════════════════════════════════════ */
+.alliances-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.alliance-badge {
+  font-size: 0.7rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--bordure);
+  color: var(--texte-leger);
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.1em;
+  background: var(--fond-carte);
+  transition: border-color 0.3s, color 0.3s, background 0.3s;
+}
+.alliance-badge:hover {
+  border-color: var(--or);
+  color: var(--or-dark);
+  background: #fdf9f2;
+}
+
+/* ══════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════ */
+footer {
+  border-top: 1px solid var(--bordure);
+  text-align: center;
+  padding: 3rem 2rem;
+  color: var(--texte-leger);
+  font-size: 0.8rem;
+  line-height: 2;
+  background: var(--fond-alt);
+}
+
+footer .footer-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 1.2rem;
+  color: var(--or);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+/* ══════════════════════════════════════
+   CHÂTEAUX & DEMEURES
+   ══════════════════════════════════════ */
+
+/* Grille : 1 grande carte pleine largeur + 4 cartes en 2x2 */
+.chateaux-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+/* La première carte (featured) prend toute la largeur */
+.chateau-card--featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+}
+
+/* Carte standard */
+.chateau-card {
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: box-shadow 0.35s, transform 0.35s;
+}
+.chateau-card:hover {
+  box-shadow: 0 8px 40px rgba(184,146,42,0.1);
+  transform: translateY(-3px);
+}
+
+/* Zone visuelle (image ou placeholder SVG) */
+.chateau-visuel {
+  position: relative;
+  background: var(--parchemin);
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Vraie image quand disponible */
+.chateau-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: sepia(0.1) brightness(0.95);
+  transition: transform 0.5s, filter 0.4s;
+}
+.chateau-card:hover .chateau-img {
+  transform: scale(1.04);
+  filter: sepia(0) brightness(1);
+}
+
+/* Silhouette SVG placeholder (remplacée par une vraie photo) */
+.chateau-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+}
+.chateau-silhouette {
+  width: 100%;
+  max-width: 220px;
+  color: var(--or-dark);
+}
+
+/* Badge (Premier Cru / Monument Historique) */
+.chateau-badge {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  background: var(--or);
+  color: #fff;
+  padding: 0.25rem 0.75rem;
+  font-weight: 600;
+}
+.chateau-badge--mh {
+  background: var(--encre-douce);
+}
+
+/* Corps de la carte */
+.chateau-body {
+  padding: 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+/* Méta — lieu + statut */
+.chateau-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chateau-lieu {
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--or);
+}
+
+.chateau-statut {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid currentColor;
+}
+.chateau-statut--actif  { color: #5a8a5a; border-color: rgba(90,138,90,0.4); }
+.chateau-statut--hist   { color: var(--texte-leger); border-color: var(--bordure); }
+
+/* Nom du château */
+.chateau-nom {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 600;
+  color: var(--encre);
+  line-height: 1.2;
+}
+.chateau-nom small {
+  font-size: 0.65em;
+  font-weight: 400;
+  color: var(--texte-leger);
+  letter-spacing: 0.05em;
+}
+
+/* Date */
+.chateau-date {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--or-dark);
+  text-transform: uppercase;
+}
+
+/* Description */
+.chateau-desc {
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: var(--texte);
+  flex: 1;
+}
+
+/* Liste de détails clé/valeur */
+.chateau-details {
+  list-style: none;
+  border-top: 1px solid var(--bordure);
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.chateau-details li {
+  font-size: 0.85rem;
+  color: var(--texte-leger);
+  line-height: 1.5;
+  display: flex;
+  gap: 0.6rem;
+}
+.chateau-details li span {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--or-dark);
+  white-space: nowrap;
+  padding-top: 0.1rem;
+  min-width: 80px;
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════ */
+@media (max-width: 768px) {
+  .origines-grid          { grid-template-columns: 1fr; }
+  .origine-card           { border-right: none !important; }
+  nav                     { padding: 1rem; }
+  .nav-links              { gap: 1rem; }
+  .nav-links a            { font-size: 0.6rem; letter-spacing: 0.15em; }
+  .galerie                { grid-template-columns: 1fr 1fr; }
+  .tl-portrait            { display: none; }
+  .chateaux-grid          { grid-template-columns: 1fr; }
+  .chateau-card--featured { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .galerie { grid-template-columns: 1fr; }
+}
